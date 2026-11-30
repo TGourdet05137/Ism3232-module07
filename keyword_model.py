@@ -18,8 +18,6 @@ class KeywordModel:
             or "still work" in text
         ):
             return {"tool": "check_promo", "arguments": {"code": last["content"]}}
-        if "request" in text:
-            return {"tool": "check_request", "arguments": {"number": last["content"]}}
         if "stock" in text:
             return {"tool": "check_stock", "arguments": {"sku": last["content"]}}
         if "order" in text or "delivered" in text or "shipped" in text:
@@ -27,5 +25,5 @@ class KeywordModel:
         if "hello" in text:
             return {"text": "Hello! How can I help you today?"}
         return {
-            "text": "I'm not sure how to help with that. I can check an order, stock, a promo code or a request."
+            "text": "I'm not sure how to help with that. I can check an order, stock or a promo code."
         }
