@@ -1,4 +1,4 @@
-# settings.py
+# setting.py
 # Author: Tatyana G
 
 DB_FILE = "jcrew.db"

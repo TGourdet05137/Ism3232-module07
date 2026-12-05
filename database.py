@@ -88,12 +88,13 @@ def waiting_requests(db_file):
 def approve_request(db_file, number):
     """Apply the exchange to the order, then mark the request approved.
 
-    Returns True if it was approved, False if the request does not exist or
-    was already decided.
+    Returns a message saying what happened.
     """
     request = find_request(db_file, number)
-    if request is None or request["status"] != "waiting":
-        return False
+    if request is None:
+        return f"Request {number} not found."
+    if request["status"] != "waiting":
+        return f"Request {number} is already {request['status']}."
     change(
         db_file,
         "UPDATE orders SET sku = ? WHERE order_id = ?",
@@ -104,26 +105,46 @@ def approve_request(db_file, number):
         "UPDATE change_requests SET status = 'approved' WHERE number = ?",
         (number,),
     )
-    return True
+    return f"Request {number} approved."
 
 
 def reject_request(db_file, number):
     """Mark a waiting request rejected without touching the order.
 
-    Returns True if it was rejected, False if it does not exist or was
-    already decided.
+    Returns a message saying what happened.
     """
     request = find_request(db_file, number)
-    if request is None or request["status"] != "waiting":
-        return False
+    if request is None:
+        return f"Request {number} not found."
+    if request["status"] != "waiting":
+        return f"Request {number} is already {request['status']}."
     change(
         db_file,
         "UPDATE change_requests SET status = 'rejected' WHERE number = ?",
         (number,),
     )
-    return True
+    return f"Request {number} rejected."
 
 
 def all_orders(db_file):
     """Return every order, for main.py to show."""
     return query_all(db_file, "SELECT * FROM orders ORDER BY order_id")
+
+
+def orders_by_status(db_file):
+    """Return how many orders have each status."""
+    sql = (
+        "SELECT status, COUNT(*) AS orders FROM orders GROUP BY status ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def set_product_stock(db_file, sku, stock):
+    """Set how many of one product (one item in one size) are in stock."""
+    change(db_file, "UPDATE products SET stock = ? WHERE sku = ?", (stock, sku))
+
+
+def product_skus(db_file):
+    """Return every product SKU, for the Staff tab's dropdown."""
+    rows = query_all(db_file, "SELECT sku FROM products ORDER BY sku")
+    return [row["sku"] for row in rows]
