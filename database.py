@@ -148,3 +148,15 @@ def product_skus(db_file):
     """Return every product SKU, for the Staff tab's dropdown."""
     rows = query_all(db_file, "SELECT sku FROM products ORDER BY sku")
     return [row["sku"] for row in rows]
+
+
+def reset_database(db_file):
+    """Delete all four tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS products")
+    conn.execute("DROP TABLE IF EXISTS orders")
+    conn.execute("DROP TABLE IF EXISTS promos")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
