@@ -9,14 +9,18 @@ My chatbot is Lobster, a support agent for J.Crew Factory. It can look up an ord
 
 ## How to run it
 python3 -m venv .venv
+
 source .venv/bin/activate
+
 pip install -r requirements.txt
+
 ollama serve
-ollama pull MODEL_NAME
+
 streamlit run app.py
 
-Tests:
+**Tests:**
 pytest -q
+
 python3 evaluation.py
 
 I ran this on visual studio code.
