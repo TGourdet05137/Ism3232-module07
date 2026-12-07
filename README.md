@@ -1,7 +1,7 @@
 # Ism3232-module07
 # J.Crew Factory Support Agent
 
-[![Demo video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=s1-kHUv1v4g)
+(https://www.youtube.com/watch?v=s1-kHUv1v4g)
 
 ## What it does
 
